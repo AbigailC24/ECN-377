@@ -63,18 +63,27 @@ round(beta1, 2)
 
 
 
-#**Always remember to create a vector! x = c()
+# **Always remember to create a vector!**
+x = c()
 
 #mean of values
 mean()
+
 #sum of values
 sum()
+
 #SAMPLE variance
 var()
+
 #standard deviation
 sd()
+
 #correlation
 cor(x,y)
+
+#gives a quick snapshot (minimum, mean, maximum, etc.) of every variable in a dataset
+summary()
+
 #covariance
 cov()
 
@@ -85,7 +94,7 @@ EXY <- sum(xj*yj*pj)
 EX= sum(xj*pj)  # E[XY]                 -- same idea, weight xj*yj
 EY = sum(yj*pj)
 CovXY <- EXY-EX*XY     # Cov = E[XY] - E[X]*E[Y]    -- independent, so expect 0
-  
+
 
 #Probability
 
@@ -108,41 +117,41 @@ x = c(1,2,) p = (.5,.5) sum(x^2*p)
 # Cov(X,Y) = E[X,Y] - E
 
 #OLS Slpoe
-  # Enter the data
-  x <- c(5, 6, 8)
-  y <- c(9, 12, 12)
+# Enter the data
+x <- c(5, 6, 8)
+y <- c(9, 12, 12)
 
-  # Find the means
-  xbar <- mean(x)
-  ybar <- mean(y)
-  
-  # Calculate the numerator
-  numerator <- sum((x - xbar) * (y - ybar))
+# Find the means
+xbar <- mean(x)
+ybar <- mean(y)
 
-  # Calculate the denominator
-  denominator <- sum((x - xbar)^2)
+# Calculate the numerator
+numerator <- sum((x - xbar) * (y - ybar))
 
-  # OLS slope
-  b1 <- numerator / denominator
+# Calculate the denominator
+denominator <- sum((x - xbar)^2)
 
-  # Round to hundredths
-  round(b1, 2)
-  
+# OLS slope
+b1 <- numerator / denominator
+
+# Round to hundredths
+round(b1, 2)
+
 #Find OLS Intercept
-  # Enter the data
-  x <- c(7, 4, 4)
-  y <- c(2, 1, 0)
-  
-  # Find the OLS slope
-  b1 <- cov(x, y) / var(x)
-  
-  # Find the intercept
-  b0 <- mean(y) - b1 * mean(x)
-  
-  # Round to hundredths
-  round(b0, 2)
+# Enter the data
+x <- c(7, 4, 4)
+y <- c(2, 1, 0)
 
-    
+# Find the OLS slope
+b1 <- cov(x, y) / var(x)
+
+# Find the intercept
+b0 <- mean(y) - b1 * mean(x)
+
+# Round to hundredths
+round(b0, 2)
+
+
 #Fit the OLS line (predictions with OLS line)
 x <- c(4, 8, 2)
 y <- c(4, 2, 2)
@@ -150,50 +159,53 @@ y <- c(4, 2, 2)
 b1 = cov(x,y) / var(x)
 b0 = mean(y) - mean(x) * b1
 b0 - b1 * 10
-  
+
 #Joint Probability Distribution
-  x <- c(5, 4, 3)
-  y <- c(5, 1, 2)
-  p <- c(0.2, 0.3, 0.5)
-  
-  # Expected values
-  EX <- sum(x * p)
-  EY <- sum(y * p)
-  
-  # Expected value of XY
-  EXY <- sum(x * y * p)
-  
-  # Covariance
-  covXY <- EXY - EX * EY
-  
-  round(covXY, 2)
-  
-  
+x <- c(5, 4, 3)
+y <- c(5, 1, 2)
+p <- c(0.2, 0.3, 0.5)
+
+# Expected values
+EX <- sum(x * p)
+EY <- sum(y * p)
+
+# Expected value of XY
+EXY <- sum(x * y * p)
+
+# Covariance
+covXY <- EXY - EX * EY
+
+round(covXY, 2)
+
+
 #Population Regression Slope
-  x <- c(3, 1, 6)
-  y <- c(7, 0, 0)
-  p <- c(0.2, 0.3, 0.5)
-  
-  # Expected values
-  EX <- sum(x * p)
-  EY <- sum(y * p)
-  
-  # Covariance
-  EXY <- sum(x * y * p)
-  covXY <- EXY - EX * EY
-  
-  # Variance of X
-  EX2 <- sum(x^2 * p)
-  varX <- EX2 - EX^2
-  
-  # Population regression slope
-  beta1 <- covXY / varX
-  
-  round(beta1, 2)
-  
+x <- c(3, 1, 6)
+y <- c(7, 0, 0)
+p <- c(0.2, 0.3, 0.5)
+
+# Expected values
+EX <- sum(x * p)
+EY <- sum(y * p)
+
+# Covariance
+EXY <- sum(x * y * p)
+covXY <- EXY - EX * EY
+
+# Variance of X
+EX2 <- sum(x^2 * p)
+varX <- EX2 - EX^2
+
+# Population regression slope
+beta1 <- covXY / varX
+
+round(beta1, 2)
+
 #Calculate Sample Covariance from data
-  x <- c(6, 3, 1)
-  y <- c(0, 4, 1)
-  
-  cov(x, y)
-  
+x <- c(6, 3, 1)
+y <- c(0, 4, 1)
+
+cov(x, y)
+
+
+## Quiz info
+
