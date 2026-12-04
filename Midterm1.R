@@ -12,7 +12,7 @@ data("wage1")
 data("bwght")
 
 # Number of observations
-nraw(wage1) 
+nrow(wage1) 
 
 # Sample mean of hourly wage
 mean(wage1$wage)
@@ -49,8 +49,9 @@ R2 <- 1 - SSR / SST
 # Check the answer
 summary(reg)$r.squared
 
+
 #New data set
-reg2 <- lm(bwght ~ cigs, data = bwght)
+reg2 <- lm(bwght ~ faminc, data = bwght)
 
 # Save the slope as b1
 b1 <- reg2$coefficients[2]
@@ -61,7 +62,9 @@ b0 <- reg2$coefficients[1]
 # By how many ounces does predicted birth weight change when the mother smokes 5 more cigarettes per day?
 bwghthat <- b1 * 5
 
-
+SST <- sum((bwght$faminc - mean(bwght$faminc))^2)
+SSR <- sum(reg2$residuals^2)
+SST - SSR
 
 #mean of values  (Xbar and Ybar)
 mean()
@@ -80,8 +83,9 @@ cov(x,y)
 #standard deviation    (back to regular units)
 sd()
 
-x <- c()
+x <- c(9, 3, 9, 10)
 sd(x)
+
 #correlation        always falls between -1 and 1
 cor(x,y)
 
@@ -127,9 +131,9 @@ y <- b0 + b1 * X1
 
 
 # Expected values
-x <- c(6, 8, 3)
-y <- c(1, 2, 3)
-p <- c(.2, .3, .5)
+x <- c(1, 4, 5, 6)
+y <- c(4, 7, 4, 2)
+p <- c(.1, .4, .3, .2)
 EX <- sum(x * p)
 EY <- sum(y * p)
 
@@ -143,6 +147,11 @@ EXY <- sum(x * y * p)
 
 # Covariance
 covXY <- EXY - EX * EY
+
+a <- sd(x)
+b <- sd(y)
+a * b
+covXY / (a * b)
 
 # Variance of a random variable X
 EX2 <- sum(x^2 * p)
@@ -168,8 +177,8 @@ cor_xy <- cov_xy / (sd_x * sd_y)
 #OLS Slope
 #**b1 = cov(X,Y)/var()
 # Enter the data
-x <- c(8, 8, 3)
-y <- c(4, 3, 4)
+x <- c(4, 5, 6, 9, 10)
+y <- c(6, 7, 12, 2, 3)
 
 # Find the means
 x_bar <- mean(x)
@@ -221,11 +230,11 @@ b0 - b1 * x
   
 #Find the OLS residual of a fitted line
 # Given values
-x <- 8
-y <- 19
+x <- 6
+y <- 12
 
 # Calculate the predicted y
-y_hat <- -3 + (8/10) * x
+y_hat <- b0 + b1 * x
 y_hat
 # Calculate the residual
 u_hat <- y - y_hat
@@ -294,16 +303,123 @@ sum(resids^2)
 # Cov(X,Y) = E[X,Y] - E
 
 
-#Q3 Given E[X] and E[X^2] find the standard deviation of 2X-1
-Var <- E[X^2]-(E[X])^2
-sd <- sqrt(Var)
-SD(2X-1) = |2|*6 #SD(2X-1) = |a| * sd(X)
+
+
+(4 - 5) / 5
+x <- c(23,4,4,4,4,4,4,4,4,4,4,4)
+mean(x)
+
+#Q 14
+b1 <- 1.3
+X1 <- 2
+b2 <- 1.7
+X2 <- -3
+b1 * X1 + b2 * X2
+
+# Q15
+n <- 6.2 - 5.7
+d <- 5.7
+(n/d) * 100
+
+# Q17
+5/18
+
+
+# Q38
+bwght
+SSR = .592
+
+107 * .84
+89.88 - 107
+
+
+#Q29
+ceosal1
+126 + 83
+
+#Q
+mean(ceosal1$roe)
+
+#Q
+x <- ceosal1$salary
+y <- ceosal1$equity
+cor(x,y)
 
 
 
 
+# ***EXAM 2***
+What you want to find	R code
+Sample mean	mean(hprice1$price)
+Sample variance	var(hprice1$price)
+Sample standard deviation	sd(hprice1$price)
+Sample covariance	cov(hprice1$price, hprice1$sqrft)
+Sample correlation	cor(hprice1$price, hprice1$sqrft)
+Number of observations	nrow(hprice1)
+Sample median	median(hprice1$price)
+
+#specifically for females
+mean(wage1$wage[wage1$female == 1])
+
+#Percent change log log etc real example 
+reg <- lm(log(salary) ~ log(sales), data = ceosal1)
+round(reg$coefficients[2] * 8, 2) #8 is percent change
+
+#Predicted change of colGPA
+reg <- lm(colGPA ~ ACT + hsGPA, data = gpa1)
+summary(reg)
+b0 <- reg$coefficients[1]
+b1 <- reg$coefficients[2]
+b2 <- reg$coefficients[3]
+round(b0 + b1*30 + b2*3.1, 2)
 
 
+#Finding degrees of freedom from a regression
+reg$df.residual
+#OR
+n <- nrow(reg)
+k <- length(coef(reg)) - 1
+n - k - 1
+
+
+# Find the predicted dep. var. when given ind. vars.
+reg <- lm(log(wage) ~ educ + exper + numdep, data = wage1)
+reg$coefficients
+b0 <- reg$coefficients[1]
+b1 <- reg$coefficients[2]
+b2 <- reg$coefficients[3]
+b3 <- reg$coefficients[4]
+
+exp(b0 + b1*4 + b2*4 + b3*0)
+
+#Percent Change in a log-level real life example
+reg <- lm(log(wage) ~ educ + exper + numdep, data = wage1)
+reg$coefficients
+b1 <- reg$coefficients[2]
+b2 <- reg$coefficients[3]
+
+100 * (b1*4 + b2*4)
+
+
+#Compute the standard error of the regression
+reg <- lm(wage ~ educ + exper + IQ, data = wage2)
+SSR <- sum(reg$residuals^2)
+df <- reg$df.residual
+sqrt(SSR/df)
+
+# Compute Standard error w/ Xj, Rj^2, and Rj
+reg <- lm(wage ~ educ + exper + IQ, data = wage2)
+reg2 <- lm(educ ~ exper + IQ, data = wage2)
+summary(reg2)$r.squared
+ju
+# If Xj = educ
+summary(lm(educ ~ exper + IQ, data = wage2))$r.squared
+
+# If Xj = exper
+summary(lm(exper ~ educ + IQ, data = wage2))$r.squared
+
+# If Xj = IQ
+summary(lm(IQ ~ educ + exper, data = wage2))$r.squared
 
 
 
